@@ -22,3 +22,7 @@ DATABASES = {
     }
 }
 ALLOWED_HOSTS = ["*"]
+
+# This image is meant to be embedded as a live demo (for example inside a LiveFolio portfolio page),
+# so drop Django's X-Frame-Options: DENY header, which would stop the app showing inside a frame.
+MIDDLEWARE = [m for m in MIDDLEWARE if m != "django.middleware.clickjacking.XFrameOptionsMiddleware"]
